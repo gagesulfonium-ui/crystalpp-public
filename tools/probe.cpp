@@ -113,7 +113,7 @@ int wmain(int argc, wchar_t** argv) {
     cx::Structure structure;
     structure.cell.SetFromParameters(13.0, 13.0, 13.0, 90.0, 90.0, 90.0);
     structure.cell.valid = true;
-    renderer.SetScene(std::move(scene), &structure);
+    renderer.SetScene(std::move(scene), &structure.cell);
     renderer.Resize(width, height);
 
     cx::Camera camera;
