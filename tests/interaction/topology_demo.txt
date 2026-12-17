@@ -1,0 +1,15 @@
+wait 2200
+clickid rail:5
+wait 800
+clickid analysis:demo7
+wait 3200
+state demo.json
+expect netCount 7
+expect ringSize 6
+clickid analysis:topoclear
+wait 1000
+clickid analysis:demo5
+wait 3200
+state demo5.json
+expect netCount 5
+quit

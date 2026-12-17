@@ -1,0 +1,20 @@
+﻿wait 1500
+scene examples/topology/dia-c7-axial.cif
+wait 2600
+topology
+wait 500
+state topo_a.json
+expect netCount 7
+expect ringSize 6
+topologyring on
+wait 400
+clickid rail:5
+wait 500
+move 1400 500
+shot topology_ui.png
+clickid analysis:net0
+wait 500
+state topo_net.json
+expect topologyOnlyNet 0
+shot topology_net.png
+quit

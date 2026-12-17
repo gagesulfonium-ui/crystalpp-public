@@ -1,0 +1,73 @@
+wait 1600
+state e0.json
+selectatom 0
+wait 600
+editatom O 0.1 0.2 0.3 1
+wait 1200
+state e1.json
+expect firstZ 8
+expect undoDepth 1
+expect modified 1
+expect atomsEdited 1
+shot edit_atoms.png
+undo
+wait 1200
+state e2.json
+expect firstZ 11
+expect undoDepth 0
+expect redoDepth 1
+redo
+wait 1200
+state e3.json
+expect firstZ 8
+editcell 6 6 6 90 90 90
+wait 1200
+state e4.json
+expect cellA 6
+undo
+wait 1200
+state e5.json
+expect cellA 5.6401
+addatom C 0.1 0.2 0.3 1
+wait 1000
+state e6.json
+expect atomTable 9
+deleteatom
+wait 1200
+state e7.json
+expect atomTable 8
+selectatom 0
+wait 600
+key F2
+wait 1200
+state modal.json
+expect editAtomOpen 1
+shot edit_modal.png
+clickid edit:element
+wait 600
+key HOME
+key DELETE
+type C
+wait 600
+key ENTER
+wait 1000
+state modalapply.json
+expect firstZ 6
+key ESC
+wait 600
+state modal2.json
+expect editAtomOpen 0
+clickid rail:3
+wait 400
+clickid cell:edit
+wait 1200
+state cellmodal.json
+expect editCellOpen 1
+shot edit_cell.png
+key ESC
+wait 400
+state cellmodal2.json
+expect editCellOpen 0
+savecif edited_export.cif
+wait 600
+quit

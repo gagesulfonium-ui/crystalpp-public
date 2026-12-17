@@ -1,0 +1,27 @@
+﻿wait 1500
+state scale_start.json
+renderscale 0.6
+wait 700
+state scale_low.json
+expect renderScale 0.6
+expect dynamic 0
+shot scale_low.png
+renderscale 1.25
+wait 700
+state scale_high.json
+expect renderScale 1.25
+shot scale_high.png
+dynamic on
+wait 1800
+state scale_dynamic.json
+expect dynamic 1
+clickid rail:7
+wait 500
+move 1400 500
+shot performance_scale.png
+savecif render_scale_test.cif
+savexyz render_scale_test.xyz
+clickid title:export
+wait 400
+shot export_menu.png
+quit

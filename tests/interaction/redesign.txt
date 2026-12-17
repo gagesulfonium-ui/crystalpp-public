@@ -1,0 +1,288 @@
+# crystal++ redesign interaction suite (8 module inspector).
+wait 1200
+shot 00-start.png
+state 00-start.json
+dumpui 00-rects.json
+
+# ---- rail modules ----
+clickid rail:1
+wait 460
+expect panel 1
+shot 01-atoms.png
+clickid rail:2
+wait 460
+expect panel 2
+shot 02-bonds.png
+clickid rail:3
+wait 460
+expect panel 3
+shot 03-cell.png
+clickid rail:4
+wait 460
+expect panel 4
+clickid rail:5
+wait 460
+expect panel 5
+shot 05-analysis.png
+clickid rail:6
+wait 460
+expect panel 6
+shot 06-render.png
+clickid rail:7
+wait 460
+expect panel 7
+shot 07-performance.png
+clickid rail:settings
+wait 460
+expect panel 8
+shot 08-settings.png
+clickid rail:0
+wait 460
+expect panel 0
+
+# ---- group collapse ----
+clickid structure.summary
+wait 280
+clickid structure.summary
+wait 280
+
+# ---- atoms module ----
+clickid rail:1
+wait 460
+clickid vis:labels
+wait 240
+expect showLabels 1
+clickid vis:labels
+wait 240
+expect showLabels 0
+clickid vis:axes
+wait 240
+expect showAxes 0
+clickid vis:axes
+wait 240
+expect showAxes 1
+clickid vis:gem
+wait 240
+expect gem 1
+clickid vis:gem
+wait 240
+expect gem 0
+
+# ---- bonds module ----
+clickid rail:2
+wait 460
+clickid vis:bonds
+wait 240
+expect showBonds 0
+clickid vis:bonds
+wait 240
+expect showBonds 1
+clickidfrac bond:color 0.75 0.5
+wait 460
+expect bondColor 1
+clickidfrac bond:color 0.25 0.5
+wait 460
+expect bondColor 0
+
+# ---- cell module ----
+clickid rail:3
+wait 460
+clickid vis:cell
+wait 240
+expect showCell 0
+clickid vis:cell
+wait 240
+expect showCell 1
+clickidfrac scell:x 0.95 0.5
+wait 750
+expect supercell.x 3
+clickidfrac scell:x 0.72 0.5
+wait 650
+expect supercell.x 2
+clickid scell:boundary
+wait 750
+expect boundary 1
+shot 03b-boundary.png
+clickid scell:boundary
+wait 750
+expect boundary 0
+expectatleast scene.atoms 64
+
+# ---- polyhedra ----
+clickid rail:4
+wait 460
+clickid poly:enable
+wait 700
+expect polyhedra 1
+expectatleast scene.polyhedra 1
+shot 04-polyhedra.png
+clickid poly:enable
+wait 750
+expect polyhedra 0
+
+# ---- analysis / measurement ----
+clickid rail:5
+wait 460
+clickid measure:mode
+wait 460
+expect measure.mode 1
+clickatom 0
+wait 150
+clickatom 5
+wait 250
+expect measure.count 1
+state 05-measure.json
+shot 05b-measure.png
+clickid measure:clear
+wait 460
+expect measure.count 0
+clickid measure:mode
+wait 460
+expect measure.mode 0
+
+# ---- render module ----
+clickid rail:6
+wait 460
+clickid render:gem
+wait 240
+expect gem 1
+clickid render:gem
+wait 240
+expect gem 0
+clickidfrac render:quality 0.88 0.5
+wait 200
+expect quality 3
+clickidfrac render:quality 0.62 0.5
+wait 200
+expect quality 2
+
+# ---- performance panel via rail and F1 ----
+clickid rail:7
+wait 460
+expect panel 7
+key F1
+wait 200
+expect panelOpen 0
+key F1
+wait 200
+expect panelOpen 1
+state 07-performance.json
+shot 07b-performance.png
+
+# ---- settings ----
+clickid rail:settings
+wait 460
+expect panel 8
+clickidfrac settings:language 0.78 0.5
+wait 250
+expect language 1
+shot 08b-english.png
+clickidfrac settings:language 0.22 0.5
+wait 250
+expect language 0
+clickid settings.floating
+wait 460
+expect floating 1
+shot 08c-floating.png
+clickid settings.floating
+wait 460
+expect floating 0
+
+# ---- library ----
+clickid title:library
+wait 300
+expect library.open 1
+clickid library:search
+wait 460
+type GaAs
+wait 650
+expectatleast library.matches 1
+shot 09-library.png
+clickid library:close
+wait 200
+expect library.open 0
+
+# ---- language pill ----
+clickid title:lang
+wait 250
+expect language 1
+clickid title:lang
+wait 250
+expect language 0
+
+# ---- viewport controls ----
+clickid vp:ortho
+wait 460
+expect camera.ortho 1
+clickid vp:ortho
+wait 460
+expect camera.ortho 0
+clickid vp:fit
+wait 200
+clickid vp:reset
+wait 200
+
+# ---- keyboard ----
+key P
+wait 460
+expect camera.ortho 1
+key P
+wait 460
+expect camera.ortho 0
+key B
+wait 460
+expect showBonds 0
+key B
+wait 460
+expect showBonds 1
+key C
+wait 460
+expect showCell 0
+key C
+wait 460
+expect showCell 1
+key H
+wait 460
+expect showLabels 1
+key H
+wait 460
+expect showLabels 0
+key M
+wait 460
+expect measure.mode 1
+key ESC
+wait 460
+expect measure.mode 0
+key T
+wait 460
+expect style 1
+key T
+wait 460
+expect style 2
+key T
+wait 460
+expect style 0
+key 1
+wait 200
+key 0
+wait 200
+key HOME
+wait 200
+key F
+wait 200
+
+# ---- panel resize ----
+dragid panel:resize 60 0
+wait 200
+expectatleast panelWidth 340
+state 10-resized.json
+shot 10-resized.png
+dragid panel:resize -60 0
+wait 200
+
+# ---- window resize ----
+resize 2400 1400
+wait 700
+state 11-window.json
+shot 11-window.png
+quit

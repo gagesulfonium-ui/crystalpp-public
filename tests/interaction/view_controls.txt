@@ -1,0 +1,42 @@
+wait 1500
+state spin_a.json
+spin on
+wait 1200
+state spin_b.json
+spin off
+fov 55
+wait 400
+state view.json
+expect spin 0
+expect fov 55
+clickid rail:6
+wait 300
+clickid render:spin
+wait 300
+state spin_on.json
+expect spin 1
+clickid render:spin
+wait 300
+state spin_off.json
+expect spin 0
+clickid rail:0
+wait 300
+clickid structure:copy
+wait 200
+clickid rail:1
+wait 500
+clickid vis:legend
+wait 200
+state legend_off.json
+expect legend 0
+clickid vis:legend
+wait 200
+state legend_on.json
+expect legend 1
+clickid site:0
+wait 300
+state site_selected.json
+expect selected 1
+move 1400 500
+shot view_controls.png
+quit

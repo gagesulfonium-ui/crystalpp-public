@@ -1,0 +1,25 @@
+# Build output
+build/
+out/
+dist/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.log
+
+# IDE
+.vs/
+.vscode/
+*.user
+CMakeUserPresets.json
+
+# Local scratch
+_scratch/
+_toolcheck/
+_source_ref/
+
+# OS
+Thumbs.db
+desktop.ini

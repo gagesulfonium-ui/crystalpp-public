@@ -1,0 +1,32 @@
+# Normalize every text file to LF inside the repository and in the working tree.
+# crystal++ is Windows-only, but LF keeps patches, diffs and CI checkouts stable,
+# and MSVC, PowerShell 7 and the CIF parser all handle LF natively.
+* text=auto eol=lf
+
+# Binary payloads must never be converted or diffed as text.
+*.png binary
+*.ico binary
+*.zip binary
+*.exe binary
+*.dll binary
+*.lib binary
+*.obj binary
+*.pdb binary
+*.map binary
+
+# Built-in crystal library and example structures: plain text, LF, never merged
+# conflict markers into data files.
+library/*.cif text
+examples/*.cif text
+examples/*.xyz text
+examples/*.vesta text
+library/*.tsv text
+
+# Paths people are expected to open in external tools.
+*.ps1 text diff
+*.cpp text diff
+*.h text diff
+*.md text diff
+*.glsl text
+*.vert text
+*.frag text
